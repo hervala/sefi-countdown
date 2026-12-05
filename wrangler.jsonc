@@ -3,6 +3,8 @@
   "name": "sefi-countdown",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  // Serve the app on the free https://sefi-countdown.<subdomain>.workers.dev address.
+  "workers_dev": true,
   // The built app is served as static files; /api/* goes to the Worker.
   "assets": {
     "directory": "./web/dist",
