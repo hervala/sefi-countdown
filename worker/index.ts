@@ -93,7 +93,9 @@ async function runCron(env: Env, now: Date, dryRun = false) {
 }
 
 function isAdmin(req: Request, env: Env): boolean {
-  return !!env.ADMIN_TOKEN && req.headers.get('Authorization') === `Bearer ${env.ADMIN_TOKEN}`;
+  if (!env.ADMIN_TOKEN) return false;
+  const token = new URL(req.url).searchParams.get('token');
+  return req.headers.get('Authorization') === `Bearer ${env.ADMIN_TOKEN}` || token === env.ADMIN_TOKEN;
 }
 
 export default {
@@ -130,6 +132,9 @@ export default {
         });
       }
 
+      // GET works too, so you can trigger it by opening
+      // /api/test-push?token=<ADMIN_TOKEN> on a phone.
+      case 'GET /api/test-push':
       case 'POST /api/test-push': {
         if (!isAdmin(req, env)) return json({ error: 'unauthorized' }, 401);
         const m = nextMeet();

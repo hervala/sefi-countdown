@@ -54,7 +54,7 @@ npm run preview     # local Worker at http://localhost:8787 (needs .dev.vars)
 ```
 
 - Fake the clock in the app: `/?now=2026-12-05T15:00:00Z`
-- Send a test notification to everyone subscribed:
+- Send a test notification to everyone subscribed (or just open `https://<app>/api/test-push?token=<ADMIN_TOKEN>` on a phone):
   `curl -X POST https://<app>/api/test-push -H "Authorization: Bearer <ADMIN_TOKEN>"`
 - Dry-run the cron for a given time:
   `curl -X POST "https://<app>/api/run-cron?now=2027-12-04T11:00:00Z" -H "Authorization: Bearer <ADMIN_TOKEN>"`
