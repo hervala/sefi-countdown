@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e3b2e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Sefi+Xmas" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Sefi+Christmas</title>
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main>
+      <p class="eyebrow">Next</p>
+      <h1>Sefi+Christmas</h1>
+
+      <section class="countdown" id="countdown" aria-live="polite">
+        <div class="unit"><span id="d">–</span><small>days</small></div>
+        <div class="unit"><span id="h">–</span><small>hours</small></div>
+        <div class="unit"><span id="m">–</span><small>min</small></div>
+        <div class="unit"><span id="s">–</span><small>sec</small></div>
+      </section>
+      <p class="status" id="status" hidden></p>
+
+      <p class="when" id="when"></p>
+
+      <section class="venue">
+        <small>Where</small>
+        <strong id="venue">–</strong>
+      </section>
+
+      <section class="actions">
+        <button id="remind" class="primary" hidden>Enable reminders</button>
+        <p id="remind-state" class="note" hidden></p>
+        <a id="calendar" class="secondary" href="/api/calendar.ics">Add to calendar</a>
+        <p id="install-hint" class="note" hidden>
+          To get reminders on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>, then open the app from its icon.
+        </p>
+      </section>
+
+      <footer>Reminders: 1 week before, 1 day before, and hourly from 13:00. Meets start 18:00 Finnish time.</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

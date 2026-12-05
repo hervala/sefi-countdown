@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sefi-countdown",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The built app is served as static files; /api/* goes to the Worker.
+  "assets": {
+    "directory": "./web/dist",
+    "binding": "ASSETS"
+  },
+  // Every hour on the hour (UTC). The Worker decides if a reminder is due.
+  "triggers": {
+    "crons": ["0 * * * *"]
+  },
+  // No id: Cloudflare creates this storage automatically on first deploy.
+  "kv_namespaces": [
+    { "binding": "SUBS" }
+  ],
+  "observability": { "enabled": true }
+}
